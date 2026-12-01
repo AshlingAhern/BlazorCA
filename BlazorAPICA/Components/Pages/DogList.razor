@@ -1,0 +1,88 @@
+﻿@page "/"
+@inject HttpClient Http
+
+@using System.Runtime.Serialization;
+
+<PageTitle>Dog Photos</PageTitle>
+
+<h1>Weather</h1>
+
+<p>This component demonstrates showing data.</p>
+
+@if (data == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th aria-label="Temperature in Celsius">Temp. (C)</th>
+                <th aria-label="Temperature in Farenheit">Temp. (F)</th>
+                <th>Summary</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var forecast in forecasts)
+            {
+                <tr>
+                    <td>@forecast.Date.ToShortDateString()</td>
+                    <td>@forecast.TemperatureC</td>
+                    <td>@forecast.TemperatureF</td>
+                    <td>@forecast.Summary</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+@errormessage
+
+@code {
+    private bool found;
+
+    private Root data;
+    private string errormessage;
+    private async Task GetPicturesAsync()
+    {
+        try
+        {
+
+            string uri = "https://dog.ceo/api/breeds/image/random";
+            for (int i = 0; i < 2; i++)
+            {
+                data = await Http.GetFromJsonAsync<Root>(uri);
+            }
+            found = true;
+            errormessage = String.Empty;
+        }
+        catch (Exception e)
+        {
+            found = false;
+            errormessage = e.Message;
+        }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await GetPicturesAsync();
+        StateHasChanged();
+    }
+
+    public class Photo
+    {
+        public int id { get; set; }
+        public string uri { get; set; }
+        public string status { get; set; }
+    }
+
+    public class Root
+    {
+     
+        public List<Photo> dogPictures { get; set; }
+
+        [DataMember(Name = "base")]                                     // base is reserved word in C#
+        public string base1 { get; set; }
+    }
+}

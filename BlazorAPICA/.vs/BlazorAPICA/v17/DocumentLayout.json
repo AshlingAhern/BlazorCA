@@ -1,0 +1,54 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\choco\\BlazorCA\\BlazorAPICA\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A631C016-58C5-476D-888B-FD8EFE0BF801}|BlazorAPICA.csproj|c:\\users\\choco\\blazorca\\blazorapica\\components\\pages\\doglist.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A631C016-58C5-476D-888B-FD8EFE0BF801}|BlazorAPICA.csproj|solutionrelative:components\\pages\\doglist.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A631C016-58C5-476D-888B-FD8EFE0BF801}|BlazorAPICA.csproj|c:\\users\\choco\\blazorca\\blazorapica\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A631C016-58C5-476D-888B-FD8EFE0BF801}|BlazorAPICA.csproj|solutionrelative:components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "NavMenu.razor",
+              "DocumentMoniker": "C:\\Users\\choco\\BlazorCA\\BlazorAPICA\\Components\\Layout\\NavMenu.razor",
+              "RelativeDocumentMoniker": "Components\\Layout\\NavMenu.razor",
+              "ToolTip": "C:\\Users\\choco\\BlazorCA\\BlazorAPICA\\Components\\Layout\\NavMenu.razor",
+              "RelativeToolTip": "Components\\Layout\\NavMenu.razor",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABEAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-01T15:15:06.932Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DogList.razor",
+              "DocumentMoniker": "C:\\Users\\choco\\BlazorCA\\BlazorAPICA\\Components\\Pages\\DogList.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\DogList.razor",
+              "ToolTip": "C:\\Users\\choco\\BlazorCA\\BlazorAPICA\\Components\\Pages\\DogList.razor",
+              "RelativeToolTip": "Components\\Pages\\DogList.razor",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAAAE8AAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-27T13:24:15.151Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
