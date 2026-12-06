@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BlazorAPICA")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5a80107bf2f191d13db8a105e6653cb9175faf8d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+834297d30990a58ebcc4b9f4f11882ff06c286f9")]
 [assembly: System.Reflection.AssemblyProductAttribute("BlazorAPICA")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BlazorAPICA")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

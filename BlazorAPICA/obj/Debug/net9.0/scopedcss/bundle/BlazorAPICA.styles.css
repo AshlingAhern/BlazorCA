@@ -1,4 +1,4 @@
-/* _content/BlazorAPICA/Components/Layout/MainLayout.razor.rz.scp.css */
+/* /Components/Layout/MainLayout.razor.rz.scp.css */
 .page[b-jrochl41uh] {
     position: relative;
     display: flex;
@@ -97,7 +97,7 @@ main[b-jrochl41uh] {
         right: 0.75rem;
         top: 0.5rem;
     }
-/* _content/BlazorAPICA/Components/Layout/NavMenu.razor.rz.scp.css */
+/* /Components/Layout/NavMenu.razor.rz.scp.css */
 .navbar-toggler[b-8bs8mtlx0m] {
     appearance: none;
     cursor: pointer;

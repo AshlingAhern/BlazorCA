@@ -1,88 +1,67 @@
 ﻿@page "/"
-@inject HttpClient Http
+@using System.Text.Json
+@using System.Text.Json.Serialization
+@inject IHttpClientFactory ClientFactory
 
-@using System.Runtime.Serialization;
+<PageTitle>Home</PageTitle>
 
-<PageTitle>Dog Photos</PageTitle>
+<h1>Dog Images</h1>
 
-<h1>Weather</h1>
 
-<p>This component demonstrates showing data.</p>
-
-@if (data == null)
+@if (apiError)
 {
-    <p><em>Loading...</em></p>
+    <p>No pictures yet. Check back later</p>
+}
+else if (photos is null)
+{
+    <p>Loading images</p>
 }
 else
 {
-    <table class="table">
-        <thead>
+        @foreach (var photo in photos)
+        {
+        <table>
             <tr>
-                <th>Date</th>
-                <th aria-label="Temperature in Celsius">Temp. (C)</th>
-                <th aria-label="Temperature in Farenheit">Temp. (F)</th>
-                <th>Summary</th>
+                <td><img src="@photo" alt="A dog" width="300" /> </td>
+
             </tr>
-        </thead>
-        <tbody>
-            @foreach (var forecast in forecasts)
-            {
-                <tr>
-                    <td>@forecast.Date.ToShortDateString()</td>
-                    <td>@forecast.TemperatureC</td>
-                    <td>@forecast.TemperatureF</td>
-                    <td>@forecast.Summary</td>
-                </tr>
-            }
-        </tbody>
-    </table>
+        </table>
+        }
 }
-@errormessage
+
 
 @code {
-    private bool found;
-
-    private Root data;
-    private string errormessage;
-    private async Task GetPicturesAsync()
-    {
-        try
-        {
-
-            string uri = "https://dog.ceo/api/breeds/image/random";
-            for (int i = 0; i < 2; i++)
-            {
-                data = await Http.GetFromJsonAsync<Root>(uri);
-            }
-            found = true;
-            errormessage = String.Empty;
-        }
-        catch (Exception e)
-        {
-            found = false;
-            errormessage = e.Message;
-        }
-    }
+    private List<string>? photos;
+    private bool apiError;
 
     protected override async Task OnInitializedAsync()
     {
-        await GetPicturesAsync();
-        StateHasChanged();
-    }
+        try
+        {
+            var client = ClientFactory.CreateClient();
+            var result = await client.GetFromJsonAsync<Photo>("https://dog.ceo/api/breeds/image/random/3");
+
+            photos = result?.Message;
+            apiError = photos is null;
+        }
+        catch (HttpRequestException)
+        {
+            apiError = true;
+
+        }
+        catch (JsonException)
+        {
+            apiError = true; 
+        }
+
+        }
 
     public class Photo
     {
-        public int id { get; set; }
-        public string uri { get; set; }
-        public string status { get; set; }
-    }
+        [JsonPropertyName("message")]
+        public List<string>? Message { get; set; }
 
-    public class Root
-    {
-     
-        public List<Photo> dogPictures { get; set; }
-
-        [DataMember(Name = "base")]                                     // base is reserved word in C#
-        public string base1 { get; set; }
+        [JsonPropertyName("success")]
+        public string? Success { get; set; }
     }
-}
+	}
