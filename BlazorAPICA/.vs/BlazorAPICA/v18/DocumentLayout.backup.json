@@ -7,16 +7,12 @@
       "RelativeMoniker": "D:0:0:{A631C016-58C5-476D-888B-FD8EFE0BF801}|BlazorAPICA.csproj|solutionrelative:components\\pages\\doglist.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A631C016-58C5-476D-888B-FD8EFE0BF801}|BlazorAPICA.csproj|c:\\users\\choco\\blazorca\\blazorapica\\components\\pages\\breedsearch.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{A631C016-58C5-476D-888B-FD8EFE0BF801}|BlazorAPICA.csproj|solutionrelative:components\\pages\\breedsearch.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A631C016-58C5-476D-888B-FD8EFE0BF801}|BlazorAPICA.csproj|c:\\users\\choco\\blazorca\\blazorapica\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A631C016-58C5-476D-888B-FD8EFE0BF801}|BlazorAPICA.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A631C016-58C5-476D-888B-FD8EFE0BF801}|BlazorAPICA.csproj|c:\\users\\choco\\blazorca\\blazorapica\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{A631C016-58C5-476D-888B-FD8EFE0BF801}|BlazorAPICA.csproj|solutionrelative:components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{A631C016-58C5-476D-888B-FD8EFE0BF801}|BlazorAPICA.csproj|c:\\users\\choco\\blazorca\\blazorapica\\components\\pages\\breedsearch.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A631C016-58C5-476D-888B-FD8EFE0BF801}|BlazorAPICA.csproj|solutionrelative:components\\pages\\breedsearch.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,25 +22,25 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "NavMenu.razor",
-              "DocumentMoniker": "C:\\Users\\choco\\BlazorCA\\BlazorAPICA\\Components\\Layout\\NavMenu.razor",
-              "RelativeDocumentMoniker": "Components\\Layout\\NavMenu.razor",
-              "ToolTip": "C:\\Users\\choco\\BlazorCA\\BlazorAPICA\\Components\\Layout\\NavMenu.razor",
-              "RelativeToolTip": "Components\\Layout\\NavMenu.razor",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "DogList.razor",
+              "DocumentMoniker": "C:\\Users\\choco\\BlazorCA\\BlazorAPICA\\Components\\Pages\\DogList.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\DogList.razor",
+              "ToolTip": "C:\\Users\\choco\\BlazorCA\\BlazorAPICA\\Components\\Pages\\DogList.razor*",
+              "RelativeToolTip": "Components\\Pages\\DogList.razor*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-06T21:30:10.945Z",
+              "WhenOpened": "2026-12-06T21:19:00.112Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\choco\\BlazorCA\\BlazorAPICA\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
@@ -58,7 +54,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "BreedSearch.razor",
               "DocumentMoniker": "C:\\Users\\choco\\BlazorCA\\BlazorAPICA\\Components\\Pages\\BreedSearch.razor",
               "RelativeDocumentMoniker": "Components\\Pages\\BreedSearch.razor",
@@ -67,20 +63,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-06T21:21:48.515Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "DogList.razor",
-              "DocumentMoniker": "C:\\Users\\choco\\BlazorCA\\BlazorAPICA\\Components\\Pages\\DogList.razor",
-              "RelativeDocumentMoniker": "Components\\Pages\\DogList.razor",
-              "ToolTip": "C:\\Users\\choco\\BlazorCA\\BlazorAPICA\\Components\\Pages\\DogList.razor*",
-              "RelativeToolTip": "Components\\Pages\\DogList.razor*",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-06T21:19:00.112Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             }

@@ -1,5 +1,5 @@
 ﻿@page "/"
-@using System.Text.Json
+@rendermode InteractiveServer
 @using System.Text.Json.Serialization
 @inject IHttpClientFactory ClientFactory
 
@@ -7,39 +7,54 @@
 
 <h1>Dog Images</h1>
 
+<EditForm Model="this" OnSubmit="LoadPhotosAsync" FormName="number-form">
+    <div>
+        <label for="numPhotos">How many pictures?</label>
+        <InputNumber id="numPhotos" @bind-Value="numPhotos" min="1" max="10" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary" disabled="@isLoading">Submit</button>
+</EditForm>
 
-@if (apiError)
+@if (isLoading)
 {
-    <p>No pictures yet. Check back later</p>
+    <p>Loading images...</p>
 }
-else if (photos is null)
+else if (apiError)
 {
-    <p>Loading images</p>
+    <p>No pictures yet. Check back later.</p>
 }
-else
+else if (photos is not null)
 {
-        @foreach (var photo in photos)
-        {
-        <table>
-            <tr>
-                <td><img src="@photo" alt="A dog" width="300" /> </td>
-
-            </tr>
-        </table>
-        }
+    <p>Showing @photos.Count picture(s)</p>
+    @foreach (var photo in photos)
+    {
+        <div class="mb-2">
+            <img src="@photo" alt="A dog" width="300" />
+        </div>
+    }
 }
-
 
 @code {
+    private int numPhotos = 3;
     private List<string>? photos;
     private bool apiError;
+    private bool isLoading;
 
-    protected override async Task OnInitializedAsync()
+    protected override async Task OnInitializedAsync() => await LoadPhotosAsync();
+
+    private async Task LoadPhotosAsync()
     {
+        var count = Math.Clamp(numPhotos, 1, 10);
+        numPhotos = count;
+
+        isLoading = true;
+        apiError = false;
+
         try
         {
             var client = ClientFactory.CreateClient();
-            var result = await client.GetFromJsonAsync<Photo>("https://dog.ceo/api/breeds/image/random/3");
+            var result = await client.GetFromJsonAsync<Photo>(
+                $"https://dog.ceo/api/breeds/image/random/{count}");
 
             photos = result?.Message;
             apiError = photos is null;
@@ -47,21 +62,23 @@ else
         catch (HttpRequestException)
         {
             apiError = true;
-
         }
-        catch (JsonException)
+        catch (System.Text.Json.JsonException)
         {
-            apiError = true; 
+            apiError = true;
         }
-
+        finally
+        {
+            isLoading = false;
         }
+    }
 
     public class Photo
     {
         [JsonPropertyName("message")]
         public List<string>? Message { get; set; }
 
-        [JsonPropertyName("success")]
-        public string? Success { get; set; }
+        [JsonPropertyName("status")]
+        public string? Status { get; set; }
     }
-	}
+}
