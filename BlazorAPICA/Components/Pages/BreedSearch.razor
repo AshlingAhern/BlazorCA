@@ -1,19 +1,146 @@
 ﻿@page "/breedsearch"
 @rendermode InteractiveServer
+@using System.Text.Json.Serialization
+@inject IHttpClientFactory ClientFactory
 
-<PageTitle>Counter</PageTitle>
+<PageTitle>Search</PageTitle>
 
-<h1>Counter</h1>
+<h1>Breed Search</h1>
 
-<p role="status">Current count: @currentCount</p>
+<div class="mb-3">
+    <label for="breed">Breed</label>
+    <select id="breed" class="form-select" @bind="selectedBreed" @bind:after="OnBreedChanged">
+        <option value="">-- Select a breed --</option>
+        @foreach (var b in allBreeds.Keys)
+        {
+            <option value="@b">@b</option>
+        }
+    </select>
+</div>
 
-<button class="btn btn-primary" @onclick="IncrementCount">Click me</button>
+@if (subBreeds.Count > 0)
+{
+    <div class="mb-3">
+        <label for="subbreed">Sub-breed</label>
+        <select id="subbreed" class="form-select" @bind="selectedSubBreed">
+            <option value="">All sub-breeds</option>
+            @foreach (var s in subBreeds)
+            {
+                <option value="@s">@s</option>
+            }
+        </select>
+    </div>
+}
+
+<button class="btn btn-primary" @onclick="DogSearch" disabled="@isLoading">
+ Search
+</button>
+
+@if(photos is not null)
+{
+    <p>Showing @photos.Count picture(s)</p>
+    @foreach (var photo in photos)
+    {
+        <div class="mb-2">
+            <img src="@photo" alt="A dog" width="300" />
+        </div>
+    }
+}else if (isLoading)
+{
+    <p>Searching...</p>
+}else if (apiError)
+{
+    <p>No images found.</p>
+}
+else
+{
+    <p>Nothing found.</p>
+}
 
 @code {
-    private int currentCount = 0;
+    private List<string>? photos;
+    private string? breed;
+    private string? searchTerm;
+    private bool apiError;
+    private bool isLoading;
+    private Dictionary<string, List<string>> allBreeds = new();
+    private List<string> subBreeds = new();
+    private string? selectedBreed;
+    private string? selectedSubBreed;
 
-    private void IncrementCount()
+    protected override async Task OnInitializedAsync()
     {
-        currentCount++;
+        try
+        {
+            var client = ClientFactory.CreateClient();
+            var result = await client.GetFromJsonAsync<BreedList>(
+                "https://dog.ceo/api/breeds/list/all"
+            );
+            allBreeds = result?.Message ?? new();
+        }
+        catch(Exception ex)
+        {
+            apiError = true;
+        }
     }
+
+    private void OnBreedChanged()
+    {
+        selectedSubBreed = null;
+        photos = null;
+        apiError = false;
+        subBreeds = !string.IsNullOrEmpty(selectedBreed) && allBreeds.TryGetValue(selectedBreed, out var subs)
+            ? subs
+            : new();
+    }
+
+    private async Task DogSearch()
+    {
+        if (string.IsNullOrEmpty(selectedBreed)) return;
+
+        isLoading = true;
+        apiError = false;
+        photos = null;
+
+        var path = string.IsNullOrEmpty(selectedSubBreed)
+            ? $"{selectedBreed}/images"
+            : $"{selectedBreed}/{selectedSubBreed}/images";
+
+        try
+        {
+            var client = ClientFactory.CreateClient();
+            var result = await client.GetFromJsonAsync<Photo>(
+                $"https://dog.ceo/api/breed/{path}"
+            );
+
+            photos = result?.Message;
+            apiError = photos is null;
+
+        }
+        catch (HttpRequestException)
+        {
+            apiError = true;
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            apiError = true;
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    public class Photo
+    {
+        [JsonPropertyName("message")]
+        public List<string>? Message { get; set; }
+    }
+
+    public class BreedList
+    {
+        [JsonPropertyName("message")]
+        public Dictionary<string, List<string>>? Message{ get; set; }
+    }
+
 }
