@@ -28,7 +28,7 @@ jobs:
           dotnet-version: 9.0
 
       - name: Publish
-        run: dotnet publish BlazorCA/BlazorCA.csproj -c Release -o release
+        run: dotnet publish BlazorAPICA/BlazorAPICA.csproj -c Release -o release
 
       - name: Set base href
         run: sed -i 's|<base href="/" />|<base href="/AshlingAhern.github.io/" />|' release/wwwroot/index.html
