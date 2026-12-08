@@ -25,7 +25,7 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 9.0.0
+          dotnet-version: 9.0
 
       - name: Publish
         run: dotnet publish BlazorCA/BlazorCA.csproj -c Release -o release
